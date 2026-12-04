@@ -1,0 +1,66 @@
+.history-section {
+  background-color: var(--secondary-color);
+  border: 1px solid #353535;
+  border-radius: 10px;
+  padding: 18px;
+  margin-top: 10px;
+  margin-bottom: 40px;
+}
+
+.history-delta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.history-delta-card {
+  background-color: #242424;
+  border: 1px solid #383838;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.history-delta-title {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #a0a0a0;
+  margin-bottom: 4px;
+}
+
+.history-delta-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.history-empty-box {
+  background-color: rgba(32, 32, 32, 0.7);
+  border: 1px dashed #474747;
+  border-radius: 8px;
+  padding: 16px;
+  font-size: 0.85rem;
+  color: #b0b0b0;
+}
+
+.trend-chart-card {
+  background-color: #222222;
+  border: 1px solid #363636;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+}
+
+.trend-svg {
+  width: 100%;
+  height: auto;
+  max-height: 240px;
+  display: block;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}

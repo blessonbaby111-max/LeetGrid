@@ -1,0 +1,31 @@
+# Apache 2.4 Staging VirtualHost Example
+# Keeps backend/app, backend/core, backend/database, backend/cli, backend/storage, and .env outside DocumentRoot.
+
+<VirtualHost *:443>
+    ServerName staging.example.com
+    DocumentRoot /var/www/leetcode-monitor/frontend/dist
+
+    SSLEngine on
+    SSLCertificateFile /etc/letsencrypt/live/staging.example.com/fullchain.pem
+    SSLCertificateKeyFile /etc/letsencrypt/live/staging.example.com/privkey.pem
+
+    <Directory /var/www/leetcode-monitor/frontend/dist>
+        Options -Indexes +FollowSymLinks
+        AllowOverride None
+        Require all granted
+
+        RewriteEngine On
+        RewriteBase /
+        RewriteRule ^index\.html$ - [L]
+        RewriteCond %{REQUEST_FILENAME} !-f
+        RewriteCond %{REQUEST_FILENAME} !-d
+        RewriteRule . /index.html [L]
+    </Directory>
+
+    Alias /api.php /var/www/leetcode-monitor/backend/public/api.php
+    <Directory /var/www/leetcode-monitor/backend/public>
+        Options -Indexes
+        AllowOverride All
+        Require all granted
+    </Directory>
+</VirtualHost>
